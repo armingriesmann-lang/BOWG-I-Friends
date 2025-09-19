@@ -1,0 +1,181 @@
+:root{
+  --bg:#ffffff; --text:#112014; --brand:#1e7a34; --brand-soft:#e8faf3; --border:#dde7de;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* Head/Hero */
+.head-hero{
+  position:relative; width:100%; height:clamp(120px,22vw,240px);
+  background:url("../icon/Head-Hintergrund.png") center/cover no-repeat;
+  border-bottom:1px solid var(--border);
+}
+.head-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.25)) }
+
+.app-logo{
+  position:absolute;
+  top:30px;
+  left:14px;
+  width:clamp(64px, 11vw, 104px);
+  height:auto;
+  z-index:6;
+
+  /* keine Fläche/Umrandung – nur das Bild selbst */
+  /* Abhebung ausschließlich über alpha-basierten Drop-Shadow */
+  filter:
+    drop-shadow(0 2px 4px rgba(0,0,0,.28))
+    drop-shadow(0 10px 24px rgba(0,0,0,.22));
+
+  /* Schweben */
+  animation: logo-float 3.6s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+
+
+.logo-caption{ /*Text im Head*/
+  position:absolute; 
+  left:50%; 
+  top:50%; 
+  transform:translate(-50%,-50%);
+  color:#5e2c0b; 
+  font-weight:800; 
+  letter-spacing:.3px; 
+  line-height:1.1; 
+  font-size:clamp(18px,3.2vw,28px);
+  text-shadow:0 1px 2px #88ff00
+}
+
+
+.menu-btn-head{ /* Menü Button im Head */
+    position:absolute; 
+    top:14px; right:14px; 
+    width:42px; height:42px; 
+    border-radius:12px;
+    border:1px solid #5e2c0b; /* Umranduung */
+    background:#5e2c0b; /* Hintergrund */
+    display:grid; 
+    place-items:center; 
+    cursor:pointer; 
+    z-index:5
+}
+.menu-btn-head span{ 
+    display:block; 
+    width:20px; 
+    height:2px; 
+    background:#88ff00; /* Hamburger selber (Striche) */
+    margin:2px 0 
+}
+
+.menu-panel-head{ /* Menü ausgeklappt */
+  position:absolute; 
+  top:62px; right:14px; 
+  min-width:220px; 
+  background:#e8faf3; 
+  border:1px solid var(--border);
+  border-radius:12px; 
+  box-shadow:0 8px 24px #88ff00; 
+  padding:.5rem; 
+  display:none; 
+  z-index:5
+}
+.menu-panel-head.open{ display:block }
+
+.menu-item{ display:block; 
+    width:100%; 
+    text-decoration:none; 
+    text-align:left; 
+    padding:.6rem .75rem; 
+    border-radius:10px; 
+    border:1px solid transparent; 
+    color:inherit; 
+    font-weight:600 }
+
+.menu-item:hover{ 
+    background:var(--brand-soft); 
+    border-color:#88ff00; 
+    color:#88ff00 }
+
+/* Layout */
+.container{ padding:1rem; max-width:1000px; margin:0 auto; }
+
+.card{ /* Treffeliste direkt selber */
+    background:#d7f1d3; 
+    border:1px solid var(--border); 
+    border-radius:1rem; 
+    padding:1rem; 
+}
+
+.toolbar{ display:flex; gap:.75rem; align-items:center; flex-wrap:wrap }
+.btn{ display:inline-block; padding:.45rem .75rem; border-radius:.6rem; border:1px solid var(--border); background:#fff; font-weight:700; text-decoration:none; color:inherit; cursor:pointer }
+.btn:hover{ background:var(--brand-soft); border-color:#88ff00; color:#88ff00 }
+
+/* Trefferliste Tabellenstyles */
+.table-wrap{ overflow:auto; border:1px solid var(--border); border-radius:.75rem; }
+.grid{ width:100%; border-collapse:collapse }
+.grid th, .grid td{ border-bottom:1px solid var(--border); padding:.5rem .6rem; text-align:center }
+
+.grid thead th{ /* Rand Pfeil 1-3 */
+    background:#bff1b7; 
+    font-weight:700 
+}
+
+.sticky-col{ /* Rand 1-50 */
+    position:sticky; 
+    left:0; 
+    background:#bff1b7; 
+    z-index:1 
+}
+
+.row-label{ font-weight:700; text-align:left }
+
+/* Auswahlknöpfe */
+.choice-group,.choice-single{ display:flex; gap:.4rem; justify-content:center }
+
+.choice{ /* Punkte Felder */
+  min-width:3rem; 
+  padding:.4rem .5rem; 
+  border:1px solid var(--border); 
+  background:#ffffff;
+  border-radius:.6rem; 
+  cursor:pointer; 
+  font-weight:700;
+}
+.choice .xmark{ display:none; font-weight:900; margin-left:.3rem; }
+.choice.selected .xmark{ display:inline }
+.choice.selected{ background:var(--brand-soft); border-color:#fc0606; color:#0b8a00 }
+
+/* Summenzeile */
+.total-row{
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center; 
+  gap:1rem;
+  padding:.75rem; 
+  margin-top:.75rem; 
+  border:1px dashed var(--border); 
+  border-radius:.75rem;
+}
+.total-row .sum{ 
+    font-weight:900; 
+    font-size:1.2rem; 
+    color:#ff0000 } /* Summen Ziffer */
+
+/* Listen (History/Edit) */
+.list{ display:flex; flex-direction:column; gap:.5rem }
+.item{
+  display:flex; justify-content:space-between; align-items:center; gap:.75rem;
+  padding:.6rem .75rem; border:1px solid var(--border); border-radius:.75rem; background:#ffffff;
+}
+.item h3{ margin:.1rem 0 }
+.item small{ color:#3d6a4f }
+
+/* Notaus: falls irgendwo noch "Topbar" auftaucht, ausblenden */
+.topbar, .top-bar, nav.topbar, header.topbar, .app-topbar, .topbar-container,
+#topbar, #app-topbar, [data-role="topbar"] { display:none !important; }
